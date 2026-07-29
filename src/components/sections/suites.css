@@ -1,0 +1,662 @@
+/* ============================================================
+   SUITES — an editorial spread
+   ============================================================ */
+.suites {
+  position: relative;
+  color: var(--ink);
+  padding-block: clamp(4rem, 11vw, 8rem);
+  /* soft off-white cream */
+  background:
+    radial-gradient(90% 50% at 100% 100%, rgba(217, 178, 94, 0.06), transparent 60%),
+    linear-gradient(180deg, #faf6ec 0%, #f6f1e4 100%);
+  isolation: isolate;
+}
+.suites::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.06'/%3E%3C/svg%3E");
+}
+.suites__seam {
+  color: var(--copper);
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto clamp(2rem, 5vw, 3.5rem);
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+  opacity: 0.5;
+}
+
+.suites__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.6rem, 3.5vw, 2.6rem);
+}
+.suites__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.suites__title em {
+  font-style: italic;
+  color: var(--clay);
+}
+.suites__sub {
+  font-weight: 300;
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  max-width: 34ch;
+}
+
+/* --- suite stepper: arrows · current suite · counter · dots --- */
+.suites__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.4rem, 3vw, 2rem);
+}
+.suites__navArrow {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--paper-2);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+.suites__navArrow svg { width: 1.4rem; height: 1.4rem; }
+.suites__navArrow:hover { background: var(--clay); border-color: var(--clay); color: #fff; transform: scale(1.06); }
+.suites__navCenter {
+  min-width: min(56vw, 22rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.suites__navNo {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.suites__navName {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+.suites__navCount {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-faint);
+}
+
+/* dots — clickable, wider when active, name on hover */
+.suites__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.3rem 0 clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(1.2rem, 2.5vw, 1.8rem);
+  border-bottom: 1px solid var(--line);
+}
+.suites__dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  transition: width 0.4s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+}
+.suites__dot:hover { background: var(--copper); }
+.suites__dot.is-active { width: 32px; background: var(--clay); border-color: var(--clay); }
+.suites__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.suites__dotName {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  padding: 0.32em 0.72em;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+  z-index: 3;
+}
+.suites__dot:hover .suites__dotName,
+.suites__dot:focus-visible .suites__dotName { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* --- spread --- */
+.suites__spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.suites__ghost {
+  position: absolute;
+  top: 22%;
+  right: -0.04em;
+  transform: translateY(-50%);
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(7rem, 17vw, 15rem);
+  line-height: 0.8;
+  color: var(--clay);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* visual — sticks in view while the editorial scrolls */
+.suites__visual {
+  position: sticky;
+  top: clamp(5rem, 10vh, 6.5rem);
+  z-index: 1;
+}
+.suites__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper-3);
+  box-shadow: 0 40px 80px -40px rgba(31, 42, 28, 0.55), 0 0 0 1px rgba(31, 42, 28, 0.06);
+}
+.suites__lead {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.suites__frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(243, 234, 217, 0.35);
+  pointer-events: none;
+  z-index: 2;
+}
+/* the room you're pointing at, named in the corner */
+.suites__roomTag {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 3;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--gold) 90%, white);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5);
+}
+.suites__ambientTag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2.4rem 1.3rem 1.1rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  background: linear-gradient(180deg, transparent, rgba(15, 21, 18, 0.82));
+}
+.suites__strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.suites__thumb {
+  position: relative;
+  width: clamp(56px, 7vw, 78px);
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0.5;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
+}
+.suites__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  transition: border-color 0.35s ease;
+}
+.suites__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.suites__thumb:hover { opacity: 0.9; transform: translateY(-2px); }
+.suites__thumb.is-active { opacity: 1; }
+.suites__thumb.is-active::after { border-color: var(--gold); }
+
+/* editorial */
+.suites__editorial {
+  position: relative;
+  z-index: 1;
+}
+.suites__namesake {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--clay);
+  max-width: 40ch;
+}
+/* Sanskrit blessing shared by every suite — centred above the name */
+.suites__motto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding-bottom: 1.2rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.suites__motto [lang='ne'] {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  color: var(--clay);
+  line-height: 1;
+}
+.suites__motto em {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: clamp(0.76rem, 1.1vw, 0.9rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.suites__name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+/* air-conditioning, straight from the survey */
+.suites__ac {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45em 0.9em;
+  white-space: nowrap;
+}
+.suites__ac.is-ac {
+  color: var(--clay);
+  border-color: rgba(63, 125, 84, 0.4);
+  background: rgba(63, 125, 84, 0.07);
+}
+.suites__line {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--step-2);
+  line-height: 1.3;
+  color: var(--ink-soft);
+  max-width: 30ch;
+}
+.suites__story {
+  margin-top: 1.1rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+/* suite-level price / fee / occupancy summary */
+.suites__pricing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.suites__price {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.suites__priceK {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.suites__price b {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.suites__price b i {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+/* the framed-history highlights */
+.suites__lore {
+  margin-top: 1.8rem;
+}
+.suites__loreK {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 1rem;
+}
+.suites__highlights {
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+  max-width: 52ch;
+}
+.suites__highlight {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.suites__highlight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.suites__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.4rem, 3.4vw, 2.6rem);
+  margin-top: 1.8rem;
+  padding-block: 1.2rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.suites__spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.suites__specNo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--step-3);
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.suites__specCur {
+  font-size: 0.62em;
+  color: var(--gold);
+  margin-right: 0.05em;
+  vertical-align: 0.14em;
+}
+.suites__specPlus {
+  font-size: 0.66em;
+  color: var(--gold);
+  margin: 0 0.06em;
+  vertical-align: 0.06em;
+}
+.suites__specNo--soon { color: var(--ink-faint); }
+.suites__specLabel {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+/* --- what's in your suite (per-room amenities) --- */
+.suites__amenities {
+  margin-top: 1.9rem;
+}
+.suites__amenTitle {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 1.1rem;
+}
+.suites__amenTitle em {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.15rem;
+  color: var(--ink-faint);
+}
+.suites__amenGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.suites__amenCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.3rem 1.4rem 1.45rem;
+  background: rgba(255, 255, 255, 0.45);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+/* a whole card that is itself tappable (the kitchen) */
+.suites__amenCard--tap { cursor: pointer; }
+.suites__amenCard--tap:hover,
+.suites__amenCard.is-active {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 44px -26px rgba(31, 42, 28, 0.4);
+}
+/* the bedroom half of a card — tap to show that bedroom */
+.suites__roomBlock {
+  cursor: pointer;
+  border-radius: 10px;
+  margin: -0.5rem -0.6rem 0;
+  padding: 0.5rem 0.6rem 0.15rem;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+.suites__roomBlock:hover { background: rgba(63, 125, 84, 0.06); }
+.suites__roomBlock.is-active {
+  background: rgba(217, 178, 94, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(217, 178, 94, 0.55);
+}
+.suites__amenHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.suites__amenIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(63, 125, 84, 0.12);
+  color: var(--clay);
+  flex-shrink: 0;
+}
+.suites__amenIcon svg { width: 16px; height: 16px; }
+.suites__amenName {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--ink);
+  line-height: 1;
+}
+/* surveyed room number, shown beside the room name */
+.suites__amenCode {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+/* the measured size, as the first line of the list */
+.suites__amenSize {
+  display: flex !important;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px dashed var(--line);
+}
+.suites__amenSize::before { display: none; }
+.suites__amenSize span {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.suites__amenSize b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1rem;
+  color: var(--clay);
+  white-space: nowrap;
+}
+/* the attached restroom, nested inside its bedroom — tap to show it */
+.suites__restroom {
+  margin-top: 1rem;
+  padding: 0.9rem 0.6rem 0.3rem;
+  margin-inline: -0.6rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  cursor: pointer;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+.suites__restroom:hover { background: rgba(63, 125, 84, 0.06); }
+.suites__restroom.is-active {
+  background: rgba(217, 178, 94, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(217, 178, 94, 0.55);
+}
+/* the price, called out */
+.suites__amenSize b i {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.suites__restTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 0.7rem;
+}
+.suites__restTitle .suites__amenIcon {
+  width: 24px;
+  height: 24px;
+}
+.suites__restTitle .suites__amenIcon svg { width: 13px; height: 13px; }
+.suites__amenList {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+.suites__amenList li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.suites__amenList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.suites__cta {
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 900px) {
+  .suites__spread { grid-template-columns: 1fr; }
+  .suites__visual { position: static; top: auto; }
+  .suites__ghost { font-size: clamp(7rem, 26vw, 12rem); top: -0.5em; }
+  .suites__editorial { margin-top: 1.4rem; }
+}
+@media (max-width: 680px) {
+  /* the giant watermark crowds the stacked layout — retire it */
+  .suites__ghost { display: none; }
+}
+@media (max-width: 480px) {
+  .suites__amenGrid { grid-template-columns: 1fr; }
+  .suites__specs { gap: 1.4rem; }
+}

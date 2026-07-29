@@ -1,0 +1,219 @@
+/* ============================================================
+   WELCOME — the story, continued (accordion + host portrait)
+   ============================================================ */
+.welcome {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: clamp(4rem, 10vw, 8rem);
+  overflow: hidden;
+}
+.welcome__inner {
+  display: grid;
+  /* words left, portrait right */
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* --- words --- */
+.welcome__words {
+  min-width: 0;
+}
+.welcome__kicker {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 1.6vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.welcome__heading {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.welcome__heading em {
+  font-style: italic;
+  color: var(--clay);
+}
+
+/* --- accordion --- */
+.welcome__acc {
+  list-style: none;
+  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+  border-top: 1px solid var(--line);
+}
+.welcome__accItem {
+  border-bottom: 1px solid var(--line);
+}
+.welcome__accHead {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.4rem) 0;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+.welcome__accNo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--gold);
+  opacity: 0.7;
+}
+.welcome__accTitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  line-height: 1.1;
+  color: var(--ink);
+  transition: color 0.35s ease;
+}
+.welcome__accItem.is-open .welcome__accTitle,
+.welcome__accHead:hover .welcome__accTitle {
+  color: var(--clay);
+}
+/* + / – toggle drawn in CSS */
+.welcome__accToggle {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.welcome__accToggle::before,
+.welcome__accToggle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 1.5px;
+  background: var(--clay);
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s var(--ease-out), opacity 0.3s ease;
+}
+.welcome__accToggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.welcome__accItem.is-open .welcome__accToggle::after {
+  transform: translate(-50%, -50%) rotate(0);
+  opacity: 0;
+}
+.welcome__accBody {
+  overflow: hidden;
+}
+.welcome__accText {
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  padding-right: 2rem;
+  max-width: 60ch;
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.welcome__close {
+  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  line-height: 1.4;
+  color: var(--clay);
+  max-width: 46ch;
+}
+
+/* --- media column: the namaste portrait + the house --- */
+.welcome__media {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.welcome__house {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 70px -38px rgba(31, 42, 28, 0.5);
+}
+.welcome__house img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease-out);
+}
+.welcome__house:hover img { transform: scale(1.04); }
+.welcome__houseCap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 1rem 0.9rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: linear-gradient(180deg, transparent, rgba(31, 42, 28, 0.82));
+}
+
+/* --- the namaste portrait --- */
+.welcome__portrait {
+  position: relative;
+  margin: 0;
+  border-radius: 220px 220px 22px 22px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 40px 90px -34px rgba(31, 42, 28, 0.5);
+}
+.welcome__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.welcome__portraitGrade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(31, 42, 28, 0.42) 0%, transparent 40%);
+}
+.welcome__namaste {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  padding: 2.4rem 1rem 1.1rem;
+  /* soft scrim at the foot of the photo so the word reads */
+  background: linear-gradient(to top, rgba(20, 26, 20, 0.55), transparent);
+}
+.welcome__namaste img {
+  height: clamp(1.4rem, 3.4vw, 2.1rem);
+  width: auto;
+  /* the global reset makes images block-level, so centre it explicitly */
+  margin-inline: auto;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+}
+
+@media (max-width: 900px) {
+  .welcome__inner { grid-template-columns: 1fr; }
+  .welcome__media {
+    grid-row: 1;
+    width: min(340px, 78vw);
+    justify-self: center;
+    margin-bottom: 1rem;
+  }
+  .welcome__accText { padding-right: 0; }
+}

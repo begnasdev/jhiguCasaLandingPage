@@ -1,0 +1,100 @@
+/* ============================================================
+   JHIGU CASA — DESIGN TOKENS
+   A warm, Newari-inspired palette: clay, wood, copper, paper.
+   The feeling we are after: morning light on old brick, the
+   smell of tea and cedar. Luxury through restraint.
+   ============================================================ */
+
+:root {
+  /* --- Core surfaces — soft sage-green papers (the homestay's colour) --- */
+  --paper: #e9efdd; /* soft sage cream, the page itself */
+  --paper-2: #dfe7cd; /* slightly deeper sage for panels */
+  --paper-3: #d1dcba; /* card wells */
+  --paper-warm: #e3ebd3; /* lighter sage for section grounds */
+  --ink: #1e2a1c; /* near-black green-charcoal, primary text */
+  --ink-soft: #3c4a37; /* secondary text */
+  --ink-faint: #66735a; /* tertiary / captions */
+
+  /* --- Night surfaces (dark sections) — deep pine charcoal --- */
+  --night: #0f1512;
+  --night-2: #16201a;
+  --night-3: #21301f;
+
+  /* --- Accents: green theme + the logo's gold --- */
+  --clay: #3f7d54; /* the homestay green (primary accent) */
+  --clay-deep: #2c5c3c;
+  --copper: #7f8a58; /* moss-olive (dividers, labels) */
+  --copper-soft: #b7c795; /* light sage (text on dark) */
+  --sindoor: #b02a20; /* the deep red of the logo, used rarely */
+  --sindoor-deep: #7e1f18;
+  --saffron: #e0a24f; /* marigold / temple gold */
+  --gold: #d9b25e; /* the logo's gilt */
+  --heritage-green: #2f6d4f; /* the logo's green */
+  --moss: #5c6348; /* deep valley green */
+
+  /* Cinematic grade applied over full-bleed imagery so type always
+     sits on it legibly and everything shares one cool-green light. */
+  --grade-bottom: linear-gradient(
+    180deg,
+    rgba(15, 21, 18, 0) 0%,
+    rgba(15, 21, 18, 0.1) 45%,
+    rgba(15, 21, 18, 0.72) 82%,
+    rgba(15, 21, 18, 0.92) 100%
+  );
+  --grade-full: linear-gradient(
+    180deg,
+    rgba(15, 21, 18, 0.55) 0%,
+    rgba(15, 21, 18, 0.25) 40%,
+    rgba(15, 21, 18, 0.78) 100%
+  );
+  --grade-warm: linear-gradient(
+    200deg,
+    rgba(63, 125, 84, 0.3) 0%,
+    rgba(15, 21, 18, 0.4) 60%,
+    rgba(15, 21, 18, 0.82) 100%
+  );
+
+  /* --- Functional --- */
+  --line: rgba(30, 42, 28, 0.14); /* hairline dividers on paper */
+  --line-strong: rgba(30, 42, 28, 0.28);
+  --line-light: rgba(233, 239, 221, 0.16); /* dividers on night */
+  --glass: rgba(233, 239, 221, 0.72);
+
+  /* --- Typography --- */
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* fluid type scale (min .. max, viewport-driven) */
+  --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.28vw, 1.08rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
+  --step-4: clamp(2.5rem, 1.8rem + 3.4vw, 4.6rem);
+  --step-5: clamp(3.2rem, 2rem + 6vw, 7rem);
+  --step-6: clamp(3.8rem, 2rem + 9vw, 10rem);
+
+  /* --- Spacing rhythm --- */
+  --space-xs: clamp(0.75rem, 0.6rem + 0.6vw, 1.1rem);
+  --space-s: clamp(1.1rem, 0.9rem + 1vw, 1.8rem);
+  --space-m: clamp(2rem, 1.5rem + 2.4vw, 3.6rem);
+  --space-l: clamp(3.5rem, 2.4rem + 5vw, 7rem);
+  --space-xl: clamp(5rem, 3rem + 9vw, 11rem);
+
+  /* --- Layout --- */
+  --measure: 68ch; /* comfortable reading measure */
+  --container: 1240px;
+  --container-wide: 1520px;
+  --radius: 4px;
+  --radius-lg: 12px;
+
+  /* --- Motion --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* --- Shadow (kept soft & warm, never harsh) --- */
+  --shadow-s: 0 2px 10px rgba(36, 24, 17, 0.08);
+  --shadow-m: 0 18px 50px -22px rgba(36, 24, 17, 0.34);
+  --shadow-l: 0 40px 90px -40px rgba(36, 24, 17, 0.5);
+}

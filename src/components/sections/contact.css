@@ -1,0 +1,409 @@
+/* ============================================================
+   CONTACT — the way home, drawn in light (no photograph)
+   ============================================================ */
+.contact {
+  position: relative;
+  display: grid;
+  align-items: center;
+  color: var(--paper);
+  overflow: hidden;
+  padding-block: var(--space-xl);
+  background:
+    radial-gradient(120% 90% at 50% 0%, #26432e 0%, #16241b 52%, #0e1712 100%);
+}
+
+/* --- animated backdrop --- */
+.contact__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.contact__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+.contact__glow--a {
+  width: 46vw;
+  height: 46vw;
+  left: -8vw;
+  top: 8%;
+  background: radial-gradient(circle, rgba(217, 178, 94, 0.5), transparent 68%);
+  animation: c-drift-a 26s var(--ease-in-out) infinite;
+}
+.contact__glow--b {
+  width: 40vw;
+  height: 40vw;
+  right: -6vw;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(63, 125, 84, 0.55), transparent 68%);
+  animation: c-drift-b 32s var(--ease-in-out) infinite;
+}
+.contact__glow--c {
+  width: 34vw;
+  height: 34vw;
+  right: 24%;
+  top: 30%;
+  background: radial-gradient(circle, rgba(176, 42, 32, 0.4), transparent 70%);
+  animation: c-drift-c 38s var(--ease-in-out) infinite;
+}
+@keyframes c-drift-a {
+  50% { transform: translate(8vw, 6vh) scale(1.15); opacity: 0.7; }
+}
+@keyframes c-drift-b {
+  50% { transform: translate(-7vw, -5vh) scale(1.1); opacity: 0.65; }
+}
+@keyframes c-drift-c {
+  50% { transform: translate(4vw, -6vh) scale(0.85); opacity: 0.55; }
+}
+
+.contact__mandala {
+  position: absolute;
+  width: min(70vh, 60vw);
+  height: min(70vh, 60vw);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  opacity: 0.05;
+  animation: c-spin 80s linear infinite;
+}
+@keyframes c-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.contact__embers {
+  position: absolute;
+  inset: 0;
+}
+.contact__embers span {
+  position: absolute;
+  left: calc((var(--i) * 5.6%) + 1%);
+  bottom: -4%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 150, 0.95), rgba(224, 150, 70, 0.1));
+  box-shadow: 0 0 7px rgba(255, 200, 130, 0.7);
+  opacity: 0;
+  animation: c-ember calc(13s + (var(--i) * 1.1s)) linear infinite;
+  animation-delay: calc(var(--i) * -1.4s);
+}
+@keyframes c-ember {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  12% { opacity: 0.85; }
+  85% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-104vh) translateX(26px); }
+}
+.contact__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- header (centered) --- */
+.contact__inner {
+  position: relative;
+  z-index: 2;
+}
+.contact__header {
+  max-width: 62ch;
+  margin: 0 auto clamp(2.4rem, 5vw, 4rem);
+  text-align: center;
+}
+.contact__kicker {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.contact__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-top: 1.1rem;
+  text-shadow: 0 10px 60px rgba(0, 0, 0, 0.5);
+}
+.contact__title em { font-style: italic; color: var(--gold); }
+.contact__blurb {
+  margin: 1.3rem auto 0;
+  max-width: 46ch;
+  font-weight: 300;
+  font-size: var(--step-1);
+  color: rgba(243, 234, 217, 0.82);
+}
+.contact__actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* --- bento grid of glass cards --- */
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(0.75rem, 1.3vw, 1.15rem);
+}
+.contact__cx {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: clamp(1.2rem, 2vw, 1.7rem);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(30, 46, 30, 0.55), rgba(16, 26, 18, 0.5));
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid rgba(217, 178, 94, 0.2);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.4s ease, transform 0.4s var(--ease-out);
+}
+.contact__cx--map { grid-column: span 3; flex-direction: row; align-items: center; gap: 1.2rem; }
+.contact__cx--msg { grid-column: span 3; }
+.contact__cx--call { grid-column: span 2; }
+.contact__cx--write { grid-column: span 2; }
+.contact__cx--here { grid-column: span 2; }
+.contact__cx--follow { grid-column: span 6; }
+a.contact__cx:hover { border-color: var(--gold); transform: translateY(-3px); }
+
+.contact__cxHead { display: flex; align-items: center; gap: 0.7rem; }
+.contact__cxIcon {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(217, 178, 94, 0.12);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.contact__cxIcon svg { width: 1.2rem; height: 1.2rem; }
+.contact__cxLabel {
+  font-family: var(--font-body);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.contact__cxNote { font-size: 0.72rem; letter-spacing: 0.02em; color: rgba(243, 234, 217, 0.5); }
+
+/* map card — radar + link */
+.contact__mapText { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.contact__mapName { font-family: var(--font-display); font-size: var(--step-1); color: var(--paper); }
+.contact__mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  color: var(--gold);
+}
+.contact__mapLink svg { width: 13px; height: 13px; }
+.contact__radar {
+  position: relative;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+.contact__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  opacity: 0;
+  animation: c-ripple 3s var(--ease-out) infinite;
+}
+.contact__ring:nth-child(2) { animation-delay: 1s; }
+.contact__ring:nth-child(3) { animation-delay: 2s; }
+@keyframes c-ripple {
+  0% { transform: scale(0.35); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.contact__pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  color: var(--gold);
+  animation: c-bob 3s var(--ease-in-out) infinite;
+}
+@keyframes c-bob { 50% { transform: translateY(-3px); } }
+
+/* WhatsApp / Viber chat buttons */
+.contact__chat { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.contact__chatBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  color: #fff;
+  transition: transform 0.3s var(--ease-out), filter 0.3s ease;
+}
+.contact__chatBtn svg { width: 1.15rem; height: 1.15rem; }
+.contact__chatBtn--wa { background: #1fa855; }
+.contact__chatBtn--vb { background: #7360f2; }
+.contact__chatBtn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+/* call / write lists */
+.contact__list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.contact__list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(243, 234, 217, 0.05);
+  transition: background 0.3s ease;
+}
+.contact__list a:hover { background: rgba(243, 234, 217, 0.11); }
+.contact__list span {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper-soft);
+}
+.contact__list b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.98rem;
+  color: var(--paper);
+  word-break: break-word;
+}
+
+/* routes */
+.contact__routes { list-style: none; }
+.contact__routes li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.2rem;
+  font-size: 0.86rem;
+  color: rgba(243, 234, 217, 0.78);
+  border-bottom: 1px solid rgba(243, 234, 217, 0.08);
+}
+.contact__routes li:last-child { border-bottom: 0; }
+.contact__time { color: var(--gold); white-space: nowrap; }
+
+/* socials */
+.contact__socials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.contact__social {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--line-light);
+  color: rgba(243, 234, 217, 0.9);
+  transition: border-color 0.35s ease, transform 0.35s var(--ease-out), background 0.35s ease;
+}
+.contact__socialIcon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(243, 234, 217, 0.06);
+  color: var(--copper-soft);
+  transition: background 0.35s ease, color 0.35s ease;
+  flex-shrink: 0;
+}
+.contact__socialIcon svg { width: 18px; height: 18px; }
+.contact__socialText { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.contact__socialNet { font-size: 0.85rem; color: var(--paper); }
+.contact__socialHandle {
+  font-size: 0.68rem;
+  color: rgba(243, 234, 217, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.contact__social:hover { transform: translateY(-2px); }
+.contact__social[data-net='Instagram']:hover { border-color: #e1306c; }
+.contact__social[data-net='Instagram']:hover .contact__socialIcon {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #fff;
+}
+.contact__social[data-net='Facebook']:hover { border-color: #1877f2; }
+.contact__social[data-net='Facebook']:hover .contact__socialIcon { background: #1877f2; color: #fff; }
+.contact__social[data-net='TikTok']:hover { border-color: #25f4ee; }
+.contact__social[data-net='TikTok']:hover .contact__socialIcon { background: #010101; color: #25f4ee; }
+.contact__social[data-net='WhatsApp']:hover { border-color: #25d366; }
+.contact__social[data-net='WhatsApp']:hover .contact__socialIcon { background: #25d366; color: #fff; }
+.contact__social[data-net='Viber']:hover { border-color: #7360f2; }
+.contact__social[data-net='Viber']:hover .contact__socialIcon { background: #7360f2; color: #fff; }
+
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: repeat(2, 1fr); }
+  .contact__cx--map,
+  .contact__cx--msg,
+  .contact__cx--follow { grid-column: 1 / -1; }
+  .contact__cx--call,
+  .contact__cx--write,
+  .contact__cx--here { grid-column: span 1; }
+}
+@media (max-width: 560px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__cx { grid-column: 1 / -1 !important; }
+  .contact__socials { grid-template-columns: 1fr; }
+}
+
+/* --- farewell band --- */
+.contact__farewell {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding-top: clamp(2.4rem, 5vw, 3.5rem);
+  border-top: 1px solid rgba(243, 234, 217, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+}
+.contact__farewellPhoto {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(217, 178, 94, 0.5), 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+}
+.contact__farewellPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.contact__farewellLine {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  line-height: 1.2;
+  color: var(--paper);
+  max-width: 22ch;
+}
+.contact__farewellNamaste {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--gold);
+}

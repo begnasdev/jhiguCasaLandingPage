@@ -1,0 +1,136 @@
+/* ============================================================
+   SERVICES WE PROVIDE — detailed photographic grid
+   ============================================================ */
+.exp {
+  background: var(--night-2);
+  color: var(--paper);
+  padding-block: clamp(4rem, 12vh, 9rem);
+}
+.exp__head {
+  max-width: 60ch;
+  margin-bottom: clamp(2.4rem, 5vw, 4rem);
+}
+.exp__eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.1rem;
+}
+.exp__heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.exp__heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+.exp__sub {
+  margin-top: 1.4rem;
+  font-weight: 300;
+  font-size: var(--step-1);
+  color: rgba(243, 234, 217, 0.72);
+  max-width: 60ch;
+}
+.exp__sub em {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* --- alternating editorial bands --- */
+.exp__bands {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.4rem, 6vw, 5rem);
+}
+.exp__band {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 4rem);
+}
+.exp__band:nth-child(even) .exp__media { order: 2; }
+.exp__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 34px 80px -36px rgba(0, 0, 0, 0.75);
+}
+.exp__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease-out);
+}
+.exp__band:hover .exp__media img { transform: scale(1.05); }
+.exp__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(12, 16, 12, 0.5));
+}
+/* a service whose photograph hasn't been taken yet — a quiet blank frame */
+.exp__media--empty {
+  background: rgba(243, 234, 217, 0.04);
+  border: 1px solid var(--line-light);
+  box-shadow: none;
+}
+.exp__media--empty::after { display: none; }
+.exp__tag {
+  position: absolute;
+  left: 1.1rem;
+  bottom: 1rem;
+  z-index: 1;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+}
+.exp__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.exp__no {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--gold);
+  opacity: 0.55;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.exp__name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+.exp__line {
+  margin-top: 1rem;
+  font-weight: 300;
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+  color: rgba(243, 234, 217, 0.72);
+  max-width: 52ch;
+}
+
+@media (max-width: 780px) {
+  .exp__band { grid-template-columns: 1fr; gap: 1.4rem; }
+  .exp__band:nth-child(even) .exp__media { order: 0; }
+  .exp__media { aspect-ratio: 16 / 10; }
+}

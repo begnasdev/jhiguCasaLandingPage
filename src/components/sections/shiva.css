@@ -1,0 +1,205 @@
+/* ============================================================
+   SHIVA — devotional beat (the guest is divine)
+   ============================================================ */
+.shiva {
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  /* opening section: clear the fixed nav at the top */
+  padding-top: clamp(7rem, 15vw, 12rem);
+  padding-bottom: clamp(4.5rem, 11vw, 9rem);
+  background:
+    radial-gradient(100% 120% at 70% 0%, #2a4430 0%, #17110b 55%, #100a06 100%);
+  isolation: isolate;
+}
+.shiva::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.shiva__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.shiva__glow {
+  position: absolute;
+  right: 8%;
+  top: 6%;
+  width: 60vmin;
+  height: 60vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 178, 94, 0.26), transparent 66%);
+  filter: blur(34px);
+  animation: shiva-breathe 8s var(--ease-in-out) infinite;
+}
+@keyframes shiva-breathe {
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+.shiva__flags {
+  position: absolute;
+  top: 5%;
+  left: 6%;
+  width: min(520px, 60vw);
+  height: 40px;
+  transform-origin: top left;
+  animation: shiva-sway 7s var(--ease-in-out) infinite;
+}
+.shiva__flags i {
+  position: absolute;
+  top: calc(sin(var(--i) * 0.5rad) * 6px);
+  left: calc(var(--i) * 15%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--c);
+  opacity: 0.8;
+  transform-origin: top center;
+  animation: shiva-flutter 3.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.3s);
+}
+@keyframes shiva-sway { 50% { transform: rotate(1deg); } }
+@keyframes shiva-flutter { 50% { transform: rotate(4deg); } }
+
+.shiva__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* --- the framed statue --- */
+.shiva__frame {
+  position: relative;
+  margin: 0;
+  border-radius: 200px 200px 24px 24px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  box-shadow:
+    0 0 0 1px rgba(217, 178, 94, 0.35),
+    0 40px 90px -30px rgba(0, 0, 0, 0.8);
+}
+.shiva__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.shiva__frameGrade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(16, 10, 6, 0.7) 0%, transparent 45%),
+    radial-gradient(120% 80% at 50% 20%, transparent 55%, rgba(16, 10, 6, 0.45) 100%);
+}
+.shiva__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 217, 0.72);
+}
+
+/* --- words --- */
+.shiva__words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.shiva__kicker {
+  font-family: var(--font-body);
+  font-size: clamp(0.72rem, 1.8vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 217, 0.65);
+  margin-bottom: 1.2rem;
+}
+.shiva__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+  max-width: 20ch;
+}
+.shiva__title em {
+  font-style: italic;
+  color: var(--gold);
+  text-shadow: 0 8px 50px rgba(217, 178, 94, 0.25);
+}
+/* the Namaste welcome, begun here and continued in the portrait below */
+.shiva__welcome {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 44ch;
+}
+.shiva__greeting {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.55em;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(243, 234, 217, 0.16);
+}
+.shiva__greeting [lang] {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1;
+  color: var(--gold);
+}
+/* the Newari word, as artwork — sits on the same line as नमस्ते · Namaste */
+.shiva__greetNewa {
+  height: clamp(1.35rem, 2.9vw, 1.85rem);
+  width: auto;
+  display: block;
+}
+.shiva__greeting em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  color: var(--paper);
+}
+.shiva__greetDot { color: var(--copper); }
+.shiva__lede {
+  font-weight: 300;
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.8;
+  color: rgba(243, 234, 217, 0.78);
+}
+.shiva__lede::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 3.4em;
+  line-height: 0.8;
+  padding: 0.05em 0.12em 0 0;
+  color: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .shiva__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .shiva__frame {
+    width: min(340px, 78vw);
+  }
+  .shiva__words { align-items: center; }
+  .shiva__mean { align-items: center; }
+}

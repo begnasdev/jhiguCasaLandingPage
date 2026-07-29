@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// jhigucasa-sandbox — booking requests only.
+// The public site may CREATE a booking (validated + size-capped) but can
+// never read, edit, or delete. Reading happens via the Cloud Function /
+// console with admin privileges, which bypass these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /bookings/{id} {
+      allow read, update, delete: if false;
+
+      allow create: if isValidBooking(request.resource.data);
+    }
+
+    function isValidBooking(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.email is string && d.email.size() > 0 && d.email.size() <= 200
+        && d.adults is string && d.children is string
+        && (!('details' in d) || (d.details is string && d.details.size() <= 4000))
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 60))
+        && (!('whatsapp' in d) || (d.whatsapp is string && d.whatsapp.size() <= 60))
+        && (!('viber' in d) || (d.viber is string && d.viber.size() <= 60))
+        && (!('arrival' in d) || (d.arrival is string && d.arrival.size() <= 10))
+        && (!('departure' in d) || (d.departure is string && d.departure.size() <= 10))
+        && (!('nights' in d) || (d.nights is string && d.nights.size() <= 4))
+        && (!('source' in d) || (d.source is string && d.source.size() <= 80));
+    }
+  }
+}

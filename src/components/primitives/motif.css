@@ -1,0 +1,53 @@
+/* ============================================================
+   MOTIF styles
+   ============================================================ */
+.motif {
+  display: block;
+  color: currentColor;
+}
+.motif--lattice {
+  width: 100%;
+  opacity: 0.5;
+}
+
+.motif-rule {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  color: var(--copper);
+  width: min(340px, 60%);
+}
+.motif-rule__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.6;
+}
+.motif--seal {
+  color: var(--saffron);
+}
+.motif--knot {
+  color: var(--copper);
+}
+
+/* hand-drawn ink underline */
+.motif-underline {
+  display: block;
+  width: 100%;
+  height: 0.5em;
+  color: var(--clay);
+  overflow: visible;
+}
+.motif-underline path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+.motif-underline.is-draw path {
+  animation: motif-draw 1.4s var(--ease-out) 0.4s forwards;
+}
+@keyframes motif-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif-underline path { stroke-dashoffset: 0; }
+}
